@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Franck</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        color: #fff;
+        overflow-x: hidden;
+        background: linear-gradient(270deg, #1a1a2e, #162447, #1f4068, #e43f5a);
+        background-size: 800% 800%;
+        animation: gradientMove 20s ease infinite;
+    }
+
+    @keyframes gradientMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    /* Navbar */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(0,0,0,0.6);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        backdrop-filter: blur(8px);
+    }
+    nav h1 {
+        font-size: 1.5rem;
+    }
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 20px;
+    }
+    nav a {
+        text-decoration: none;
+        color: #fff;
+        transition: color 0.3s;
+    }
+    nav a:hover {
+        color: #f9d423;
+    }
+
+    /* Header */
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 50px 80px;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .photo {
+        flex: 1;
+        min-width: 250px;
+        max-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+    .photo img {
+        width: 100%;
+        display: block;
+        border-radius: 15px;
+    }
+
+    .intro {
+        flex: 2;
+        min-width: 300px;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease;
+    }
+    .intro.reveal {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .intro h2 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: #fff;
+    }
+    .intro p {
+        margin-bottom: 10px;
+        color: #f1f1f1;
+    }
+
+    /* Section */
+    section {
+        padding: 80px 50px;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 1s ease;
+    }
+    section.reveal {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    h2 {
+        margin-bottom: 30px;
+        font-size: 2rem;
+        border-left: 6px solid #f9d423;
+        padding-left: 10px;
+    }
+
+    /* Projets */
+    .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    .project-card {
+        background: #fff;
+        color: #222;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s;
+    }
+    .project-card:hover {
+        transform: translateY(-8px);
+    }
+    .project-card h3 {
+        margin-bottom: 10px;
+        color: #1a1a2e;
+    }
+    .project-card p {
+        margin-bottom: 10px;
+        font-size: 0.95rem;
+    }
+    .project-card a {
+        color: #4413b7;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    .project-card a:hover {
+        color: #1f4068;
+    }
+
+    .more-projects {
+        text-align: center;
+        margin-top: 30px;
+    }
+    .more-projects a {
+        color: #f9d423;
+        font-size: 1.2rem;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    /* Socials */
+    .socials a {
+        margin-right: 20px;
+        font-size: 28px;
+        color: #fff;
+        transition: transform 0.3s, color 0.3s;
+    }
+    .socials a:hover {
+        transform: scale(1.2);
+        color: #f9d423;
+    }
+
+    /* Bouton flottant WhatsApp */
+    .whatsapp-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #25D366;
+        color: white;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        transition: transform 0.3s;
+        z-index: 999;
+    }
+    .whatsapp-btn:hover {
+        transform: scale(1.1);
+    }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <h1>Mon Portfolio</h1>
+    <ul>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Header -->
+<header id="about">
+    <div class="photo">
+        <img src="IMG-20241021-WA0020_edited.jpg" alt="Franck">
+    </div>
+    <div class="intro">
+        <h2>Franck Lekemo Jegue</h2>
+        <p>Étudiant en informatique & </p>
+        <p>« Je suis un étudiant passionné par l’informatique et plus particulièrement par la cybersécurité. Curieux et motivé, j’aime comprendre en profondeur le fonctionnement des systèmes et trouver des solutions aux problèmes techniques. Mon parcours scolaire m’a permis d’acquérir des bases solides en programmation, réseaux et développement, que je renforce au quotidien à travers des projets personnels.
+            Au-delà de l’aspect technique, j’aime travailler en équipe, partager mes connaissances et apprendre des autres. Mon objectif est de développer mon expertise pour contribuer à des projets ambitieux et innovants, tout en continuant à évoluer dans ce domaine qui me passionne. »
+            
+            .</p>
+    </div>
+</header>
+
+<!-- Parcours -->
+<section id="parcours">
+    <h2>Parcours Professionnel & Scolaire</h2>
+    <ul>
+        <li>2025 : Étudiant en Informatique a l'Insitut Universitaire des Technologie de DOUALA au cameroun</li>
+        <li>2024 : Obtention du BACC au College La conquete de DOUALA</li>
+        <li>2023 : Obtention du PROBATOIRE au College La Conquete de DOUALA</li>
+        <li>2021 : Obtention du BEPC au College La CONQUETE de DOUALA</li>
+        <li>2017 : Obtention du CEP au GSB Les Rois Mages</li>
+    </ul>
+</section>
+
+<!-- Projets -->
+<section id="projets">
+    <h2>Mes Projets</h2>
+    <div class="projects">
+        <div class="project-card">
+            <h3>Projet 1</h3>
+            <p>Site moderne full-stack avec formulaire et back-end intégré</p>
+            <a href="#" target="_blank">Voir sur GitHub</a>
+        </div>
+        <div class="project-card">
+            <h3>Projet 2</h3>
+            <p>un bot whatsapp pour automaitser l'envoi  de messages</p>
+            <a href="#" target="_blank">Voir sur GitHub</a>
+        </div>
+        <div class="project-card">
+            <h3>Projet 3</h3>
+            <p>Portfolio interactif avec animations CSS & JavaScript.</p>
+            <a href="#" target="_blank">Voir sur GitHub</a>
+        </div>
+        <div class="project-card">
+            <h3>Projet 4</h3>
+            <p>Site de messages anonymes avec interface admin sécurisée.</p>
+            <a href="#" target="_blank">Voir sur GitHub</a>
+        </div>
+        <div class="project-card">
+            <h3>Projet 5</h3>
+            <p>un jeu de balle code en python inpire du celebre jeu  pong.</p>
+            <a href="#" target="_blank">Voir sur GitHub</a>
+        </div>
+    </div>
+    <div class="more-projects">
+        <a href="https://github.com/Franck-gif-uit" target="_blank">→ Découvrez mes autres projets</a>
+    </div>
+</section>
+
+<!-- Contact / Réseaux -->
+<section id="contact">
+    <h2>Réseaux Sociaux</h2>
+    <div class="socials">
+        <a href="https://wa.me/237678360211" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/share/162TYXHjy6/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://github.com/Franck-gif-uit" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+</section>
+
+<!-- Bouton flottant WhatsApp -->
+<a href="https://wa.me/237678360211" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    // Scroll reveal
+    function revealOnScroll() {
+        const elements = document.querySelectorAll('.intro, section');
+        const windowHeight = window.innerHeight;
+        elements.forEach(el => {
+            const position = el.getBoundingClientRect().top;
+            if (position < windowHeight - 100) {
+                el.classList.add('reveal');
+            }
+        });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Smooth scroll navbar
+    document.querySelectorAll('nav a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
